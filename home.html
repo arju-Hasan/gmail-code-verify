@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center">
+  <div class="bg-white max-w-2xl w-full rounded-xl shadow p-8 text-center">
+    <h1 id="welcome" class="text-2xl font-semibold mb-2">স্বাগতম</h1>
+    <p id="emailShow" class="text-gray-600 mb-4"></p>
+    <button id="logout" class="px-4 py-2 rounded bg-red-500 text-white hover:bg-red-600">Logout</button>
+  </div>
+
+  <script>
+    const dataRaw = localStorage.getItem("isLoggedIn");
+    if (!dataRaw) {
+      // not logged in -> redirect to login
+      window.location.href = "home.html";
+    } else {
+      const data = JSON.parse(dataRaw);
+      document.getElementById("emailShow").textContent = `Logged in as: ${data.email}`;
+      document.getElementById("welcome").textContent = "হোম পেজে আপনাকে স্বাগতম!";
+    }
+    document.getElementById("logout").addEventListener("click", () => {
+      localStorage.removeItem("isLoggedIn");
+      window.location.href = "home.html";
+    });
+  </script>
+</body>
+</html>
